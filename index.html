@@ -517,7 +517,7 @@ function renderFinishedOverview(){
  }));
  $('finishedVariantRows').innerHTML=rows.join('')||'<tr><td colspan="7" class="empty">Nenhum produto ou lote encontrado.</td></tr>';
 }
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));renderFinishedOverview()};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));renderFinishedOverview();if(window.estorilSyncExtra)window.estorilSyncExtra(db)};
 const cost=()=>{const v=get(),flavorCost=db.flavorCosts?.[selected];return flavorCost&&Number(flavorCost.perGram)>0?Number(flavorCost.perGram)*gram:(v.baseGrams?Number(v.baseCost||0)*gram/Number(v.baseGrams):0)};
 const revenue=()=>get().qty*Number(get().unitPrice||0);
 function render(){
@@ -531,6 +531,7 @@ function render(){
  
 }
 function record(type,qty,value,note){db.history.push({key:selected+'-'+gram,type,qty,value,note,date:new Date().toISOString().slice(0,10)});save();render()}
+window.estorilLoadFinishedState=function(next){db=next||{variants:{},history:[],flavorCosts:{},batches:[]};localStorage.setItem(KEY,JSON.stringify(db));render();renderFinishedOverview()};
 document.querySelectorAll('.unused-pack-card').forEach((card,i)=>{
  card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Selecionar '+names[i]);
  const face=card.querySelector('.pack-front');if(face)face.innerHTML='<div class="pack-art"><span class="art-symbol">∞</span><span class="art-small">CHOCOLATES</span><b class="art-name">ESTORIL</b><span class="art-sub">CACAU FINO<br>SUL DA BAHIA</span></div>';
