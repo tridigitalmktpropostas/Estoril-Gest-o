@@ -611,6 +611,7 @@ function record(type,qty,value,note){db.history.push({key:selected+'-'+gram,type
 window.estorilGetFinishedState=function(){return db};
 window.estorilLoadFinishedState=function(next){db=next||{variants:{},history:[],flavorCosts:{},batches:[]};localStorage.setItem(KEY,JSON.stringify(db));render();renderFinishedOverview()};
 window.estorilRefreshFinishedProducts=function(){names=(window.estorilRecipeProducts?window.estorilRecipeProducts():[]).map(p=>p.name);selected=Math.min(selected,Math.max(0,names.length-1));render();renderFinishedOverview()};
+window.estorilRefreshFinishedProducts=function(){names=(window.estorilRecipeProducts?window.estorilRecipeProducts():[]).map(p=>p.name);selected=Math.min(selected,Math.max(0,names.length-1));render();renderFinishedOverview()};
 document.querySelectorAll('.unused-pack-card').forEach((card,i)=>{
  card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Selecionar '+names[i]);
  const face=card.querySelector('.pack-front');if(face)face.innerHTML='<div class="pack-art"><span class="art-symbol">∞</span><span class="art-small">CHOCOLATES</span><b class="art-name">ESTORIL</b><span class="art-sub">CACAU FINO<br>SUL DA BAHIA</span></div>';
