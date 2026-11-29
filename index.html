@@ -10,6 +10,62 @@
 @media(max-width:1000px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kanban{grid-template-columns:repeat(5,220px)}}@media(max-width:560px){.month-grid{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(5,210px)}}
 @media(max-width:1050px){.app{grid-template-columns:1fr}aside{height:auto;min-height:0;position:relative;padding:12px 14px;gap:12px}.brand{padding:4px}.brand-mark{width:36px;height:36px}.brand strong{font-size:16px}.nav-label,.aside-foot{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 16px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:25px}.actions{width:100%}.actions .btn{flex:1}.stats{gap:9px}.stat-value{font-size:21px}.two,.three{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.card{padding:15px}}
 </style>
+
+<style id="estoril-modern-refresh">
+:root{--navy:#102f50;--blue:#244e78;--gold:#b88a45;--cream:#f8f4eb;--ink:#23384b;--muted:#748394;--line:#e8e1d5;--shadow:0 16px 42px rgba(20,45,69,.08)}
+body{background:radial-gradient(ellipse at 88% 0%,rgba(184,138,69,.10),transparent 32%),linear-gradient(135deg,#f8f6f1 0%,#f1f4f6 100%);color:var(--ink)}
+.app{grid-template-columns:270px minmax(0,1fr)}
+aside{background:linear-gradient(165deg,#102f50 0%,#173f65 58%,#0d2946 100%);padding:28px 18px;box-shadow:8px 0 35px rgba(16,47,80,.10);overflow:hidden}
+aside:after{content:"";position:absolute;inset:auto -75px -80px auto;width:230px;height:230px;border:1px solid rgba(224,190,129,.14);border-radius:50%;box-shadow:0 0 0 18px rgba(224,190,129,.035),0 0 0 38px rgba(224,190,129,.025);pointer-events:none}
+.brand{padding:8px 7px 20px;border-bottom:1px solid rgba(255,255,255,.13);gap:13px}
+.brand-mark{width:48px;height:48px;border:1px solid rgba(220,184,119,.8);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));font-size:29px;color:#e3c58f;box-shadow:inset 0 1px rgba(255,255,255,.16)}
+.brand strong{font-size:17px;letter-spacing:1.1px;line-height:1.25}
+.brand small{font-size:9px;letter-spacing:2.5px;color:#e4c38d}
+.nav-label{color:#c3d2df;opacity:.72;letter-spacing:2px}
+.nav{gap:6px}
+.nav button{padding:12px 13px;border:1px solid transparent;border-radius:11px;color:#e0e8ef;transition:background .25s,transform .25s,border-color .25s}
+.nav button span{color:#e4c38d;font-size:17px}
+.nav button:hover{background:rgba(255,255,255,.10);transform:translateX(3px)}
+.nav button.active{background:linear-gradient(90deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border-color:rgba(226,194,139,.24);box-shadow:inset 3px 0 #d2aa68}
+.aside-foot{border-color:rgba(255,255,255,.16);color:#c3d2df}
+.main{padding:34px clamp(20px,3.4vw,52px);max-width:1700px}
+.topbar{margin-bottom:27px;align-items:center}
+.eyebrow{letter-spacing:2.2px;color:#a77c3e}
+.topbar h1,.section-head h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.6px}
+.topbar h1{font-size:clamp(29px,3vw,38px);margin:7px 0 8px}
+.topbar p{font-size:13px}
+.btn{border-radius:11px;padding:12px 17px;box-shadow:0 5px 14px rgba(16,47,80,.12);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(16,47,80,.16)}
+.btn.gold{background:linear-gradient(135deg,#d1ad70,#b78a48);color:#172f46}
+.btn.light{background:#fff;color:#244e78;border:1px solid #e7e0d5}
+.demo-note{background:linear-gradient(110deg,#fffaf0,#f7f1e5);border:1px solid #ead9b8;border-left:4px solid #bd9458;padding:13px 16px;border-radius:12px;box-shadow:0 5px 18px rgba(130,97,46,.05)}
+.card,.month-card,.goal-card,.team-card{border:1px solid rgba(226,220,209,.9);border-radius:17px;box-shadow:0 9px 28px rgba(28,54,78,.055);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover,.month-card:hover,.goal-card:hover,.team-card:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(28,54,78,.10);border-color:#d8c39f}
+.stat-icon{background:linear-gradient(145deg,#f4eee2,#e8eef3);color:#9a733e;border:1px solid #eee4d3}
+.stat-value{font-family:Georgia,serif;font-size:30px;color:#173d60}
+.card-head h3,.section-head h2{color:#173d60}
+.pill{background:#edf1f4;color:#365775;border:1px solid #e1e8ed}
+.pill.good{background:#edf5ef;color:#3f7856}.pill.warn{background:#fbf3e3;color:#98702e}.pill.low{background:#fbede7;color:#a85e3e}
+.table th{color:#8a7657;letter-spacing:1px}
+.table td{border-bottom-color:#f0ece5}
+.table tbody tr{transition:background .2s}
+.table tbody tr:hover{background:#fbf8f2}
+.field input,.field select,.field textarea{border-radius:11px;border-color:#e5e1d8;padding:11px 12px}
+.field input:focus,.field select:focus{border-color:#b99359;box-shadow:0 0 0 4px rgba(185,147,89,.13)}
+.modal{border:1px solid #e9dfce;border-radius:20px;box-shadow:0 30px 90px rgba(11,35,57,.28)}
+.modal-bg{backdrop-filter:blur(7px);background:rgba(9,31,52,.56)}
+.kanban-col{background:rgba(231,236,239,.78);border:1px solid #e1e6e8;border-radius:15px}
+.task-card{border-radius:12px;box-shadow:0 5px 15px rgba(20,45,69,.055);transition:transform .2s,box-shadow .2s}
+.task-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,45,69,.10)}
+.month-card h3{font-size:19px}
+.avatar{background:linear-gradient(145deg,#e7eef2,#f6eddf);color:#244e78;border:1px solid #e4dfd4}
+.page.active{animation:pageEnter .45s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(15px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.app{grid-template-columns:1fr}aside{padding:15px 16px}.brand{padding:2px 5px 12px}.nav button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -247,4 +303,21 @@ $('exportCsv').onclick=()=>{const rows=[['Item','Categoria','Quantidade','Unidad
 $('annualYear').onchange=renderAnnual;
 renderAll();
 </script>
+
+<script id="estoril-motion">
+(function(){
+  const observe = () => {
+    const nodes = document.querySelectorAll('.card,.month-card,.goal-card,.team-card,.kanban-col,.demo-note');
+    nodes.forEach((el,i)=>{if(!el.classList.contains('reveal')){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';}});
+    if(!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('is-visible'));return;}
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}}),{threshold:.08});
+    nodes.forEach(n=>io.observe(n));
+  };
+  observe();
+  const nav=document.getElementById('nav');
+  if(nav){nav.addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>{document.querySelectorAll('.page.active .card,.page.active .month-card,.page.active .goal-card,.page.active .team-card,.page.active .kanban-col').forEach((el,i)=>{el.classList.remove('is-visible');el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';requestAnimationFrame(()=>el.classList.add('is-visible'));});},35);}});}
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');});
+})();
+</script>
+<style>.btn.tap{animation:tapPop .32s ease}@keyframes tapPop{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}</style>
 </body></html>
