@@ -138,11 +138,48 @@ aside:after{content:"";position:absolute;inset:auto -75px -80px auto;width:230px
 .vm-history .table{min-width:560px}
 @media(max-width:850px){.vm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-grid{grid-template-columns:1fr}.vm-selected{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.variant-manager{padding:15px}.vm-heading{flex-direction:column}.vm-fields{grid-template-columns:1fr}.vm-metric b{font-size:16px}}
+</style>
+<style id="estoril-liquid-glass-safe">
+:root{--estoril-cocoa:#4b2c1d;--estoril-gold:#c99a50;--estoril-blue:#0c3152}
+body{background:radial-gradient(ellipse at 10% 7%,rgba(212,173,105,.22),transparent 30%),radial-gradient(ellipse at 92% 26%,rgba(43,111,157,.16),transparent 33%),linear-gradient(135deg,#f9f6ef 0%,#edf1f3 52%,#f3eadd 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.14;background-image:radial-gradient(rgba(110,73,39,.24) .65px,transparent .65px);background-size:8px 8px}
+.app{position:relative;z-index:1}
+aside{background:linear-gradient(155deg,rgba(8,43,74,.97),rgba(17,63,98,.94) 58%,rgba(68,45,29,.96));backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);border-right:1px solid rgba(255,255,255,.2)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:5px 8px 22px}
+.brand-logo-official{display:block;width:100%;max-width:190px;height:118px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 12px rgba(0,0,0,.18))}
+.brand-management{font-size:9px;letter-spacing:3px;font-weight:850;color:#f1d49d;padding-left:4px}
+.card,.month-card,.goal-card,.team-card,.vm-panel,.variant-manager,.estoril-showcase{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48));backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.78);box-shadow:0 13px 36px rgba(29,54,76,.075),inset 0 1px rgba(255,255,255,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover,.month-card:hover,.goal-card:hover,.team-card:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(29,54,76,.13),inset 0 1px rgba(255,255,255,.95)}
+.demo-note{background:linear-gradient(110deg,rgba(255,249,235,.9),rgba(255,255,255,.56));backdrop-filter:blur(16px);border-color:rgba(202,157,83,.48)}
+.btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s}
+.btn.gold{background:linear-gradient(125deg,#e2c17f,#c8954c 58%,#a87338);box-shadow:0 8px 22px rgba(169,112,48,.22),inset 0 1px rgba(255,255,255,.45)}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.13);box-shadow:0 12px 25px rgba(35,55,72,.15)}
+.nav button{transition:background .28s,transform .28s,border-color .28s}
+.nav button:hover{transform:translateX(4px);background:rgba(255,255,255,.12)}
+.page.active{animation:estorilPageIn .62s cubic-bezier(.2,.8,.2,1) both}
+@keyframes estorilPageIn{from{opacity:0;transform:translateY(13px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.reveal{transition:opacity .72s ease,transform .72s cubic-bezier(.16,1,.3,1),filter .72s ease;filter:blur(3px)}
+.reveal.is-visible{filter:blur(0)}
+#estorilCocoaLayer{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.estoril-bean{position:absolute;width:15px;height:25px;border-radius:55% 45% 50% 50%;background:radial-gradient(ellipse at 30% 24%,#c18a51 0 6%,#88542e 29%,#4a2b1b 74%,#25150d);box-shadow:inset 2px 1px 3px rgba(244,196,128,.55),inset -3px -3px 5px rgba(18,9,5,.65),0 5px 12px rgba(40,24,12,.2);opacity:0;transition:opacity .55s,transform .7s cubic-bezier(.16,1,.3,1)}
+.estoril-bean:after{content:"";position:absolute;left:48%;top:12%;height:76%;width:2px;border-radius:50%;background:linear-gradient(transparent,rgba(232,179,111,.75),rgba(31,17,9,.7),transparent);transform:rotate(8deg)}
+.estoril-bean.visible{opacity:.72;animation:estorilBeanFloat 7s ease-in-out infinite alternate}
+@keyframes estorilBeanFloat{0%{translate:0 0;rotate:-8deg}50%{translate:8px -13px;rotate:8deg}100%{translate:-7px 8px;rotate:-4deg}}
+#estorilWelcome{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(38,89,127,.82),transparent 40%),linear-gradient(145deg,#071c30,#123d60 58%,#40291c);opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+#estorilWelcome.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.estoril-welcome-card{width:min(430px,88vw);padding:36px 32px;text-align:center;border-radius:28px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055));backdrop-filter:blur(25px) saturate(160%);-webkit-backdrop-filter:blur(25px) saturate(160%);box-shadow:0 28px 85px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.45);animation:estorilWelcomeRise .9s cubic-bezier(.16,1,.3,1) both}
+.estoril-welcome-logo{width:min(270px,70vw);height:205px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.24))}
+.estoril-welcome-title{font-size:10px;letter-spacing:4px;color:#f1d49d;margin-top:12px}
+.estoril-welcome-sub{font:14px Georgia,serif;color:#fff8e9;margin-top:9px}
+.estoril-welcome-line{height:1px;width:65%;margin:18px auto;background:linear-gradient(90deg,transparent,#e0b86f,transparent)}
+@keyframes estorilWelcomeRise{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:760px){.brand-logo-official{max-width:140px;height:88px}.estoril-welcome-card{padding:28px 20px}.estoril-welcome-logo{height:175px}}
+@media(prefers-reduced-motion:reduce){.page.active,.estoril-welcome-card,.estoril-bean{animation:none!important;transition:none!important}#estorilWelcome{display:none!important}.reveal{filter:none;opacity:1;transform:none}}
 </style></head>
-<body>
+<body><div id="estorilWelcome" role="dialog" aria-label="Chocolates Estoril"><div class="estoril-welcome-card"><img class="estoril-welcome-logo" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20430%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f1d18b%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23c79a4a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d7130%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M280%2090c-62-80-170-35-170%2035s108%20115%20170%2035c62-80%20170-35%20170%2035S342%20310%20280%20230c-62-80-170-35-170%2035s108%20115%20170%2035c62-80%20170-35%20170-35s-108-115-170-35%22%20opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M280%2090c-52-64-145-29-145%2035s93%2099%20145%2035c52-64%20145-29%20145%2035s-93%2099-145%2035c-52-64-145-29-145%2035s93%2099%20145%2035c52-64%20145-29%20145-35%22%20opacity%3D%220%22%2F%3E%3Cpath%20d%3D%22M280%20105c-58-72-150-30-150%2030s92%20102%20150%2030c58-72%20150-30%20150%2030s-92%20102-150%2030c-58-72-150-30-150%2030s92%20102%20150%2030c58-72%20150-30%20150-30%22%20opacity%3D%220%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22280%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%22130%22%20fill%3D%22url(%23g)%22%3E%E2%88%9E%3C%2Ftext%3E%3Ctext%20x%3D%22280%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2227%22%20letter-spacing%3D%225%22%20fill%3D%22%23e8c57f%22%3ECHOCOLATES%3C%2Ftext%3E%3Ctext%20x%3D%22280%22%20y%3D%22365%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2276%22%20fill%3D%22url(%23g)%22%3EESTORIL%3C%2Ftext%3E%3Cpath%20d%3D%22M130%20390h300%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22280%22%20y%3D%22418%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2217%22%20letter-spacing%3D%222%22%20fill%3D%22%23e8c57f%22%3ECACAU%20FINO%20%C2%B7%20SUL%20DA%20BAHIA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Chocolates Estoril"><div class="estoril-welcome-line"></div><div class="estoril-welcome-title">GESTÃO INTELIGENTE</div><div class="estoril-welcome-sub">Cacau fino · Sul da Bahia</div></div></div><div id="estorilCocoaLayer" aria-hidden="true"></div>
 <div class="app">
 <aside>
-  <div class="brand"><div class="brand-mark">∞</div><div><strong>CHOCOLATES ESTORIL</strong><small>GESTÃO INTELIGENTE</small></div></div>
+  <div class="brand"><img class="brand-logo-official" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20430%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f1d18b%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23c79a4a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239d7130%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M280%2090c-62-80-170-35-170%2035s108%20115%20170%2035c62-80%20170-35%20170%2035S342%20310%20280%20230c-62-80-170-35-170%2035s108%20115%20170%2035c62-80%20170-35%20170-35s-108-115-170-35%22%20opacity%3D%22.0%22%2F%3E%3Cpath%20d%3D%22M280%2090c-52-64-145-29-145%2035s93%2099%20145%2035c52-64%20145-29%20145%2035s-93%2099-145%2035c-52-64-145-29-145%2035s93%2099%20145%2035c52-64%20145-29%20145-35%22%20opacity%3D%220%22%2F%3E%3Cpath%20d%3D%22M280%20105c-58-72-150-30-150%2030s92%20102%20150%2030c58-72%20150-30%20150%2030s-92%20102-150%2030c-58-72-150-30-150%2030s92%20102%20150%2030c58-72%20150-30%20150-30%22%20opacity%3D%220%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22280%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%22130%22%20fill%3D%22url(%23g)%22%3E%E2%88%9E%3C%2Ftext%3E%3Ctext%20x%3D%22280%22%20y%3D%22285%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2227%22%20letter-spacing%3D%225%22%20fill%3D%22%23e8c57f%22%3ECHOCOLATES%3C%2Ftext%3E%3Ctext%20x%3D%22280%22%20y%3D%22365%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2276%22%20fill%3D%22url(%23g)%22%3EESTORIL%3C%2Ftext%3E%3Cpath%20d%3D%22M130%20390h300%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22280%22%20y%3D%22418%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2217%22%20letter-spacing%3D%222%22%20fill%3D%22%23e8c57f%22%3ECACAU%20FINO%20%C2%B7%20SUL%20DA%20BAHIA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Chocolates Estoril — Cacau Fino, Sul da Bahia"><span class="brand-management">GESTÃO INTELIGENTE</span></div>
   <div><div class="nav-label">OPERAÇÃO</div><nav class="nav" id="nav">
     <button class="active" data-page="dashboard"><span>◫</span>Visão geral</button>
     <button data-page="stock"><span>▦</span>Estoque</button>
@@ -465,4 +502,17 @@ render();
 </style>
 <script id="use-original-package-artwork">
 document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.classList.add('original-package');face.style.setProperty('--sprite-x',(i%4)*33.333333+'%');face.style.setProperty('--sprite-y',i<4?'0%':'100%');face.innerHTML='';});
+</script><script id="estoril-glass-interactions">
+(function(){
+ var welcome=document.getElementById('estorilWelcome');
+ if(welcome){var close=function(){welcome.classList.add('dismissed')};window.setTimeout(close,2200);welcome.addEventListener('click',close)}
+ var layer=document.getElementById('estorilCocoaLayer');
+ if(!layer||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var beans=[];
+ for(var i=0;i<7;i++){var bean=document.createElement('i');bean.className='estoril-bean';bean.style.left=(7+Math.random()*86)+'%';bean.style.top=(10+Math.random()*78)+'%';bean.style.animationDelay=(-Math.random()*7)+'s';bean.style.transform='scale('+(0.65+Math.random()*.5)+') rotate('+(Math.random()*50-25)+'deg)';layer.appendChild(bean);beans.push(bean)}
+ window.setTimeout(function(){beans.forEach(function(b,i){window.setTimeout(function(){b.classList.add('visible')},i*140)})},650);
+ var last=0;
+ document.addEventListener('pointermove',function(e){var now=Date.now();if(now-last<180)return;last=now;var b=beans[Math.floor(Math.random()*beans.length)];b.style.left=Math.max(1,Math.min(97,e.clientX/window.innerWidth*100))+'%';b.style.top=Math.max(2,Math.min(96,e.clientY/window.innerHeight*100))+'%';b.style.transform='translateY(-16px) rotate(24deg) scale(1.08)'});
+ document.addEventListener('click',function(e){if(!e.target.closest('button,.card,.pack-card,.nav button'))return;var b=beans[Math.floor(Math.random()*beans.length)];b.style.transform='translateY(-24px) rotate(-28deg) scale(1.2)'});
+})();
 </script></body></html>
