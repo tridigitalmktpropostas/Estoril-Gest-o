@@ -391,7 +391,8 @@ const seed={
  finished:[]
 };
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch{data=seed}
-const safeText=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst $=id=>document.getElementById(id), brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), fmt=n=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
+const safeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id), brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), fmt=n=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll();if(window.estorilSyncMain)window.estorilSyncMain(data)}
 function item(id){return data.items.find(x=>x.id==id)}
 function supplier(id){return data.suppliers.find(x=>x.id==id)}
