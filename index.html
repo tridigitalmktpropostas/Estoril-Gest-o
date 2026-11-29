@@ -233,7 +233,8 @@ aside>.brand,aside>div:not(#estorilCocoaLayer){position:relative;z-index:1}
     <button data-page="goals"><span>◎</span>Metas e objetivos</button>
     <button data-page="team"><span>♙</span>Equipe</button>
     <button data-page="reports"><span>▤</span>Relatórios</button>
-  </nav></div>
+      <button data-page="ai"><span>✦</span>IA Estoril</button>
+</nav></div>
   <div class="aside-foot"><b>Chocolates Estoril</b><br>Cacau fino · Sul da Bahia<br><span class="brand-watermark">∞ ESTORIL GESTÃO</span></div>
 </aside>
 <main class="main">
@@ -316,6 +317,25 @@ aside>.brand,aside>div:not(#estorilCocoaLayer){position:relative;z-index:1}
  <div class="section-head"><div><h2>Relatórios e indicadores</h2><p>Uma leitura rápida da evolução da operação.</p></div><button class="btn light" id="exportCsv">↓ Exportar estoque CSV</button></div>
  <div class="grid two"><div class="card"><div class="card-head"><h3>Valor por categoria</h3><small>Estoque atual</small></div><div id="reportCategories"></div></div><div class="card"><div class="card-head"><h3>Indicadores de gestão</h3></div><div id="reportMetrics" class="list"></div></div></div>
 </section>
+<section class="page" id="page-ai">
+ <div class="section-head"><div><h2>Inteligência artificial Estoril</h2><p>Pergunte sobre estoque, custos, compras, produção, financeiro e fornecedores.</p></div><span class="pill good" id="aiConnectionStatus">IA conectada</span></div>
+ <div class="grid two">
+  <div class="card">
+   <div class="card-head"><h3>Assistente de gestão</h3><small>Respostas baseadas nos dados sincronizados</small></div>
+   <div id="aiChatHistory" style="min-height:250px;max-height:420px;overflow:auto;display:grid;gap:10px;padding:6px 2px"></div>
+   <form id="aiChatForm" class="field" style="margin-top:14px"><textarea id="aiQuestion" rows="3" placeholder="Ex.: Quais insumos estão abaixo do mínimo? Compare os preços de cacau nas últimas compras." required></textarea><button class="btn gold" id="aiAskButton">Perguntar à IA</button></form>
+  </div>
+  <div class="card">
+   <div class="card-head"><h3>Importar nota fiscal ou comprovante</h3><small>PDF ou imagem</small></div>
+   <p class="muted" style="font-size:12px;line-height:1.6">A IA identifica fornecedor, número, data, itens, quantidades e valores. Você revisa antes de salvar. O arquivo fica no armazenamento privado da empresa.</p>
+   <div class="field"><label>Selecionar documento</label><input type="file" id="aiInvoiceFile" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
+   <button class="btn light" id="aiAnalyzeButton" type="button">Analisar documento</button>
+   <div id="aiInvoiceReview" style="margin-top:14px"></div>
+   <button class="btn gold" id="aiSaveInvoice" type="button" hidden>Confirmar e salvar documento</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="card-head"><h3>Comparação histórica de preços</h3><small>Com base nas notas importadas</small></div><p id="aiPriceInsight" class="muted" style="font-size:12px">Importe notas fiscais para formar o histórico real de preços por fornecedor, produto e unidade.</p><div class="table-wrap"><table class="table"><thead><tr><th>Produto</th><th>Fornecedor</th><th>Data</th><th>Quantidade</th><th>Preço total</th><th>Preço unitário</th></tr></thead><tbody id="aiPriceRows"><tr><td colspan="6" class="empty">Nenhum documento importado.</td></tr></tbody></table></div></div>
+</section>
 </main></div>
 <div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle">Novo cadastro</h3><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn light" id="cancelModal">Cancelar</button><button class="btn gold" type="submit">Salvar registro</button></div></form></div></div>
 <script>
@@ -352,7 +372,7 @@ const seed={
 };
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch{data=seed}
 const $=id=>document.getElementById(id), brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), fmt=n=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll();if(window.estorilSyncMain)window.estorilSyncMain(data)}
 function item(id){return data.items.find(x=>x.id==id)}
 function supplier(id){return data.suppliers.find(x=>x.id==id)}
 function recipe(id){return data.recipes.find(x=>x.id==id)}
@@ -581,6 +601,30 @@ document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.clas
   <div class="auth-hint" id="authHint">Acesso exclusivo para pessoas autorizadas pela administração da Chocolates Estoril.</div>
  </div>
 </div>
+<script id="estoril-cloud-ai">
+(()=>{
+ const URL="https://axcagcecwtmmlkzeakrq.supabase.co",KEY="sb_publishable_1OiMlGa72bwzqRIUxyO4Yg_bGYaagXf",ORG="91f055ed-ae05-450f-a355-a56f6006ae71";
+ const $=id=>document.getElementById(id),session=()=>{try{return JSON.parse(sessionStorage.getItem("estoril_auth_session")||"null")}catch{return null}},headers=()=>({apikey:KEY,Authorization:"Bearer "+(session()?.access_token||""),"Content-Type":"application/json"});
+ let state=null,pendingInvoice=null,conversationId=null,dirtyTimer=null;
+ async function rest(path,opts={}){const r=await fetch(URL+"/rest/v1/"+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const t=await r.text();let j;try{j=t?JSON.parse(t):null}catch{j=t}if(!r.ok)throw new Error(j?.message||j?.error||"Falha ao acessar o banco de dados.");return j}
+ async function sync(payload){if(!session()?.access_token)return;const row={organization_id:ORG,data:payload,updated_by:JSON.parse(atob(session().access_token.split(".")[1])).sub,updated_at:new Date().toISOString()};const r=await fetch(URL+"/rest/v1/estoril_app_state?on_conflict=organization_id",{method:"POST",headers:{...headers(),Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error("Não foi possível sincronizar os dados com a nuvem.");}
+ window.estorilSyncMain=(d)=>{state=state||{};state.main=d;clearTimeout(dirtyTimer);dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados sincronizados")).catch(e=>setStatus(e.message,true)),900)};
+ window.estorilSyncExtra=(d)=>{state=state||{};state.finished=d;clearTimeout(dirtyTimer);dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados sincronizados")).catch(e=>setStatus(e.message,true)),900)};
+ function setStatus(t,err=false){const el=$("aiConnectionStatus");if(el){el.textContent=t;el.className="pill "+(err?"low":"good")}}
+ async function start(){try{const rows=await rest("estoril_app_state?select=data,updated_at&organization_id=eq."+ORG+"&limit=1");if(rows?.length){state=rows[0].data||{};if(state.main){localStorage.setItem("estoril-demo-v1",JSON.stringify(state.main));if(window.estorilReplaceMain)window.estorilReplaceMain(state.main)}if(state.finished){localStorage.setItem("estoril-products-v3",JSON.stringify(state.finished));if(window.estorilLoadFinishedState)window.estorilLoadFinishedState(state.finished)}setStatus("Dados sincronizados")}else{state={main:JSON.parse(localStorage.getItem("estoril-demo-v1")||"{}"),finished:JSON.parse(localStorage.getItem("estoril-products-v3")||"{}"),meta:{prototype_seed:true}};await sync(state);setStatus("Dados iniciais sincronizados · revisar exemplos")}}catch(e){setStatus(e.message,true);console.error("Estoril cloud sync",e)}renderPriceHistory()}
+ window.estorilCloudStart=start;
+ async function ask(question){const r=await fetch(URL+"/functions/v1/estoril-assistant",{method:"POST",headers:headers(),body:JSON.stringify({question,conversation_id:conversationId})});const j=await r.json();if(!r.ok)throw new Error(j.error||"A IA não conseguiu responder.");conversationId=j.conversation_id;return j.answer}
+ function bubble(role,content){const box=document.createElement("div");box.style.cssText="padding:12px 14px;border-radius:12px;white-space:pre-wrap;line-height:1.55;font-size:12px;"+(role==="user"?"background:#edf3f8;margin-left:12%":"background:#faf6ee;border:1px solid #eee4d3;margin-right:5%");box.textContent=(role==="user"?"Você":"IA Estoril")+"\n"+content;$("aiChatHistory").appendChild(box);$("aiChatHistory").scrollTop=$("aiChatHistory").scrollHeight}
+ $("aiChatForm").addEventListener("submit",async e=>{e.preventDefault();const q=$("aiQuestion").value.trim();if(!q)return;bubble("user",q);$("aiQuestion").value="";$("aiAskButton").disabled=true;$("aiAskButton").textContent="Analisando...";try{bubble("assistant",await ask(q))}catch(err){bubble("assistant","Não foi possível concluir: "+err.message)}finally{$("aiAskButton").disabled=false;$("aiAskButton").textContent="Perguntar à IA"}});
+ function b64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file)})}
+ $("aiAnalyzeButton").onclick=async()=>{const f=$("aiInvoiceFile").files[0];if(!f){alert("Selecione um PDF ou imagem.");return}if(f.size>20*1024*1024){alert("O arquivo deve ter até 20 MB.");return}const btn=$("aiAnalyzeButton");btn.disabled=true;btn.textContent="Lendo documento...";try{const data=await b64(f),r=await fetch(URL+"/functions/v1/estoril-document-analyze",{method:"POST",headers:headers(),body:JSON.stringify({name:f.name,mime:f.type,data})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Falha na leitura");pendingInvoice={file:f,data:j.data,supplier:j.suggested_supplier};renderInvoiceReview()}catch(e){$("aiInvoiceReview").textContent=e.message}finally{btn.disabled=false;btn.textContent="Analisar documento"}};
+ function renderInvoiceReview(){const d=pendingInvoice.data;$("aiInvoiceReview").innerHTML="<div class='alert'><span class='dot'></span><div><b>Revise antes de salvar.</b><br>Fornecedor: "+(d.supplier_name||"Não identificado")+" · Nota: "+(d.document_number||"—")+" · Data: "+(d.issue_date||"—")+" · Total: "+Number(d.total_amount||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+"</div></div>"+(d.warnings||[]).map(x=>"<div class='alert red'><span class='dot'></span>"+String(x)+"</div>").join("")+"<div class='table-wrap'><table class='table'><thead><tr><th>Descrição</th><th>Qtd.</th><th>Un.</th><th>Unitário</th><th>Total</th></tr></thead><tbody>"+(d.items||[]).map(x=>"<tr><td>"+esc(x.description)+"</td><td>"+(x.quantity??"—")+"</td><td>"+(x.unit||"—")+"</td><td>"+money(x.unit_price)+"</td><td>"+money(x.total_price)+"</td></tr>").join("")+"</tbody></table></div>";$("aiSaveInvoice").hidden=false}
+ function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function money(x){return Number(x||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+ $("aiSaveInvoice").onclick=async()=>{if(!pendingInvoice)return;const btn=$("aiSaveInvoice");btn.disabled=true;btn.textContent="Salvando...";try{const f=pendingInvoice.file,path=ORG+"/invoices/"+Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),upload=await fetch(URL+"/storage/v1/object/estoril-documents/"+path,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+session().access_token,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});if(!upload.ok)throw new Error("Não foi possível armazenar o arquivo. Confira as permissões do bucket.");const inv={id:crypto.randomUUID(),storage_path:path,original_name:f.name,mime_type:f.type,uploaded_at:new Date().toISOString(),...pendingInvoice.data};state=state||{};state.invoices=state.invoices||[];state.invoices.push(inv);await sync(state);pendingInvoice=null;$("aiInvoiceReview").innerHTML="<div class='alert'><span class='dot'></span>Documento armazenado e dados extraídos salvos para consulta. Nenhuma compra ou lançamento financeiro foi criado automaticamente.</div>";btn.hidden=true;renderPriceHistory();setStatus("Documento salvo e sincronizado")}catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent="Confirmar e salvar documento"}};
+ function renderPriceHistory(){const docs=state?.invoices||[];const rows=[];docs.forEach(d=>(d.items||[]).forEach(it=>rows.push({description:it.description,supplier:d.supplier_name||"Não identificado",date:d.issue_date||"—",quantity:(it.quantity??"—")+" "+(it.unit||""),total:it.total_price,unit:it.unit_price})));$("aiPriceRows").innerHTML=rows.length?rows.map(x=>"<tr><td>"+esc(x.description)+"</td><td>"+esc(x.supplier)+"</td><td>"+esc(x.date)+"</td><td>"+esc(x.quantity)+"</td><td>"+money(x.total)+"</td><td>"+money(x.unit)+"</td></tr>").join(""):"<tr><td colspan='6' class='empty'>Nenhum documento importado.</td></tr>";$("aiPriceInsight").textContent=rows.length?"Histórico calculado a partir de "+docs.length+" documento(s) revisado(s). Compare itens equivalentes e unidades antes de decidir.":"Importe notas fiscais para formar o histórico real de preços por fornecedor, produto e unidade."}
+ window.estorilRefreshPriceHistory=renderPriceHistory;
+})();
+</script>
 <script id="estoril-auth-gate">
 (()=>{
  const SUPABASE_URL="https://axcagcecwtmmlkzeakrq.supabase.co";
@@ -595,7 +639,7 @@ document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.clas
  $("authTabLogin").onclick=()=>setMode("login");$("authTabRegister").onclick=()=>setMode("register");
  async function request(body){const res=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Não foi possível realizar o acesso.");return data}
  async function verify(session){if(!session||!session.access_token)return false;const res=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token}});return res.ok}
- function enter(session,name,handle){sessionStorage.setItem("estoril_auth_session",JSON.stringify(session));sessionStorage.setItem("estoril_auth_name",name||"");if(handle)sessionStorage.setItem("estoril_auth_handle",handle);gate.hidden=true;if(app)app.style.visibility="visible";const actions=document.querySelector(".topbar .actions");if(actions&&!$("estorilLogout")){const b=document.createElement("button");b.id="estorilLogout";b.className="btn light sm";b.textContent="Sair";b.onclick=()=>{sessionStorage.removeItem("estoril_auth_session");sessionStorage.removeItem("estoril_auth_name");sessionStorage.removeItem("estoril_auth_handle");location.reload()};actions.appendChild(b)}}
+ function enter(session,name,handle){sessionStorage.setItem("estoril_auth_session",JSON.stringify(session));sessionStorage.setItem("estoril_auth_name",name||"");if(handle)sessionStorage.setItem("estoril_auth_handle",handle);gate.hidden=true;if(app)app.style.visibility="visible";if(window.estorilCloudStart)window.estorilCloudStart();const actions=document.querySelector(".topbar .actions");if(actions&&!$("estorilLogout")){const b=document.createElement("button");b.id="estorilLogout";b.className="btn light sm";b.textContent="Sair";b.onclick=()=>{sessionStorage.removeItem("estoril_auth_session");sessionStorage.removeItem("estoril_auth_name");sessionStorage.removeItem("estoril_auth_handle");location.reload()};actions.appendChild(b)}}
  $("estorilLoginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;b.textContent="Verificando...";message("");try{const data=await request({action:"login",handle:$("authHandle").value,password:$("authPassword").value});enter(data.session,data.display_name,$("authHandle").value.trim())}catch(err){message(err.message)}finally{b.disabled=false;b.textContent="Entrar no sistema"}});
  $("estorilRegisterForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;b.textContent="Criando acesso...";message("");try{const data=await request({action:"register",display_name:$("authName").value,username:$("authUsername").value,code:$("authInvite").value,password:$("authNewPassword").value});if(data.session){enter(data.session,data.display_name,data.handle)}else{setMode("login");$("authHandle").value=data.handle||"";message("Cadastro criado. Entre com seu identificador e senha.")}}catch(err){message(err.message)}finally{b.disabled=false;b.textContent="Criar meu acesso"}});
  (async()=>{try{const raw=sessionStorage.getItem("estoril_auth_session");if(raw){const session=JSON.parse(raw);if(await verify(session)){enter(session,sessionStorage.getItem("estoril_auth_name"),sessionStorage.getItem("estoril_auth_handle"));return}sessionStorage.clear()}}catch(e){sessionStorage.removeItem("estoril_auth_session")}gate.hidden=false})();
