@@ -265,7 +265,7 @@ aside>.brand,aside>div:not(#estorilCocoaLayer){position:relative;z-index:1}
 </aside>
 <main class="main">
 <header class="topbar"><div><div class="eyebrow">Chocolates Estoril · Gestão da fábrica</div><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Acompanhe o estoque, as compras e os custos da operação.</p></div><div class="actions"><button class="btn light" id="quickStock">＋ Registrar entrada</button><button class="btn gold" id="quickPurchase">＋ Nova compra</button></div></header>
-<div class="demo-note"><b>Ambiente de demonstração:</b> os números e cadastros são exemplos fictícios, salvos somente neste navegador. Não utilize para controlar o estoque real ainda.</div>
+<div class="demo-note" id="cloudStatus"><b>Conexão segura:</b> verificando sincronização com o banco de dados…</div>
 <section class="page active" id="page-dashboard">
   <div class="grid stats">
     <div class="card"><div class="stat-top">Valor estimado do estoque <span class="stat-icon">▦</span></div><div class="stat-value" id="stockValue">R$ 0</div><div class="stat-note">Custo de aquisição registrado</div></div>
@@ -381,34 +381,14 @@ aside>.brand,aside>div:not(#estorilCocoaLayer){position:relative;z-index:1}
 <script>
 const KEY='estoril-demo-v1';
 const seed={
- items:[
-  {id:1,name:'Chocolate 50% cacau',category:'Matéria-prima',qty:32,min:15,unit:'kg',cost:42.5,base:'kg',expiry:'2027-02-20'},
-  {id:2,name:'Manteiga de cacau',category:'Matéria-prima',qty:8,min:10,unit:'kg',cost:78,base:'kg',expiry:'2027-01-18'},
-  {id:3,name:'Açúcar cristal',category:'Matéria-prima',qty:45,min:20,unit:'kg',cost:4.8,base:'kg',expiry:'2027-06-01'},
-  {id:4,name:'Castanha de caju',category:'Matéria-prima',qty:6,min:12,unit:'kg',cost:62,base:'kg',expiry:'2027-01-30'},
-  {id:5,name:'Embalagem barra 80 g',category:'Embalagem',qty:420,min:200,unit:'un',cost:.86,base:'un',expiry:''},
-  {id:6,name:'Leite em pó integral',category:'Matéria-prima',qty:14,min:10,unit:'kg',cost:31.9,base:'kg',expiry:'2027-03-15'},
-  {id:7,name:'Etiqueta Estoril',category:'Embalagem',qty:90,min:150,unit:'un',cost:.22,base:'un',expiry:''},
-  {id:8,name:'Álcool 70%',category:'Material de apoio',qty:5,min:3,unit:'L',cost:9.5,base:'L',expiry:'2028-01-01'}
- ],
- suppliers:[{id:1,name:'Cacau Sul Distribuidora',contact:'(73) 98800-1122',email:'comercial@exemplo.com',terms:'Pix · 7 dias',lead:3},{id:2,name:'Empório dos Ingredientes',contact:'(73) 98111-2233',email:'vendas@exemplo.com',terms:'Boleto · 14 dias',lead:5},{id:3,name:'Embalagens Bahia',contact:'(71) 97777-3344',email:'pedidos@exemplo.com',terms:'Pix antecipado',lead:7}],
- quotes:[
-  {id:1,item:1,supplier:1,pack:5,unit:'kg',price:210,freight:18,date:'2026-11-25'},
-  {id:2,item:1,supplier:2,pack:2,unit:'kg',price:91,freight:0,date:'2026-11-27'},
-  {id:3,item:2,supplier:1,pack:1,unit:'kg',price:78,freight:12,date:'2026-11-26'},
-  {id:4,item:2,supplier:2,pack:1,unit:'kg',price:82,freight:0,date:'2026-11-27'},
-  {id:5,item:4,supplier:1,pack:1,unit:'kg',price:62,freight:8,date:'2026-11-24'},
-  {id:6,item:4,supplier:2,pack:1,unit:'kg',price:59.9,freight:0,date:'2026-11-27'},
-  {id:7,item:5,supplier:3,pack:100,unit:'un',price:86,freight:0,date:'2026-11-22'}
- ],
- movements:[{id:1,item:1,type:'Entrada',qty:20,date:'2026-11-28',note:'Compra de matéria-prima'},{id:2,item:4,type:'Saída',qty:4,date:'2026-11-27',note:'Produção lote TR-021'},{id:3,item:5,type:'Entrada',qty:200,date:'2026-11-26',note:'Reposição de embalagens'},{id:4,item:2,type:'Saída',qty:3,date:'2026-11-25',note:'Produção lote BC-014'}],
- purchases:[{id:1001,supplier:2,date:'2026-11-27',items:2,total:301,status:'Aguardando recebimento'},{id:1002,supplier:3,date:'2026-11-22',items:1,total:86,status:'Recebido'}],
- recipes:[
-  {id:1,name:'Barra 80 g · 50% cacau',yield:100,ingredients:[{item:1,qty:7},{item:3,qty:1.5},{item:5,qty:100}]},
-  {id:2,name:'Drágea de castanha',yield:50,ingredients:[{item:1,qty:2},{item:4,qty:3},{item:5,qty:50}]}
- ],
- production:[{id:'OP-026',recipe:1,qty:200,date:'2026-11-30',owner:'Equipe de produção',status:'Planejada'},{id:'OP-025',recipe:2,qty:50,date:'2026-11-27',owner:'Equipe de produção',status:'Concluída'}],
- finished:[{id:1,name:'Barra 80 g · 50% cacau',lot:'EST-2611-01',made:'2026-11-27',expiry:'2027-05-27',qty:160},{id:2,name:'Drágea de castanha',lot:'EST-2611-02',made:'2026-11-26',expiry:'2027-02-26',qty:38}]
+ items:[],
+ suppliers:[],
+ quotes:[],
+ movements:[],
+ purchases:[],
+ recipes:[],
+ production:[],
+ finished:[]
 };
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch{data=seed}
 const $=id=>document.getElementById(id), brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), fmt=n=>(+n||0).toLocaleString('pt-BR',{maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
@@ -652,10 +632,10 @@ document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.clas
  let state=null,pendingInvoice=null,conversationId=null,dirtyTimer=null;
  async function rest(path,opts={}){const r=await fetch(URL+"/rest/v1/"+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const t=await r.text();let j;try{j=t?JSON.parse(t):null}catch{j=t}if(!r.ok)throw new Error(j?.message||j?.error||"Falha ao acessar o banco de dados.");return j}
  function tokenPayload(token){const part=token.split(".")[1];if(!part)throw new Error("Sessão inválida. Entre novamente.");const b64=part.replace(/-/g,"+").replace(/_/g,"/");const padded=b64+"=".repeat((4-b64.length%4)%4);return JSON.parse(atob(padded))} async function sync(payload){if(!session()?.access_token)return;const row={organization_id:ORG,data:payload,updated_by:tokenPayload(session().access_token).sub,updated_at:new Date().toISOString()};const r=await fetch(URL+"/rest/v1/estoril_app_state?on_conflict=organization_id",{method:"POST",headers:{...headers(),Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error("Não foi possível sincronizar os dados com a nuvem.");}
- window.estorilSyncMain=(d)=>{state=state||{};state.main=d;clearTimeout(dirtyTimer);dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados sincronizados")).catch(e=>setStatus(e.message,true)),900)};
- window.estorilSyncExtra=(d)=>{state=state||{};state.finished=d;clearTimeout(dirtyTimer);dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados sincronizados")).catch(e=>setStatus(e.message,true)),900)};
- function setStatus(t,err=false){const el=$("aiConnectionStatus");if(el){el.textContent=t;el.className="pill "+(err?"low":"good")}}
- async function start(){try{const rows=await rest("estoril_app_state?select=data,updated_at&organization_id=eq."+ORG+"&limit=1");if(rows?.length){state=rows[0].data||{};if(state.main){localStorage.setItem("estoril-demo-v1",JSON.stringify(state.main));if(window.estorilReplaceMain)window.estorilReplaceMain(state.main)}if(state.finished){localStorage.setItem("estoril-products-v3",JSON.stringify(state.finished));if(window.estorilLoadFinishedState)window.estorilLoadFinishedState(state.finished)}setStatus("Dados sincronizados")}else{state={main:window.estorilGetMainState?window.estorilGetMainState():JSON.parse(localStorage.getItem("estoril-demo-v1")||"{}"),finished:window.estorilGetFinishedState?window.estorilGetFinishedState():JSON.parse(localStorage.getItem("estoril-products-v3")||"{}"),meta:{prototype_seed:true}};await sync(state);setStatus("Dados iniciais sincronizados · revisar exemplos")}}catch(e){setStatus(e.message,true);console.error("Estoril cloud sync",e)}renderPriceHistory()}
+ window.estorilSyncMain=(d)=>{state=state||{};state.main=d;clearTimeout(dirtyTimer);setStatus("Salvando alterações no banco de dados…");dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados salvos e sincronizados com segurança")).catch(e=>setStatus("Falha ao salvar: "+e.message,true)),500)};
+ window.estorilSyncExtra=(d)=>{state=state||{};state.finished=d;clearTimeout(dirtyTimer);setStatus("Salvando alterações no banco de dados…");dirtyTimer=setTimeout(()=>sync(state).then(()=>setStatus("Dados salvos e sincronizados com segurança")).catch(e=>setStatus("Falha ao salvar: "+e.message,true)),500)};
+ function setStatus(t,err=false){const el=$("aiConnectionStatus");if(el){el.textContent=t;el.className="pill "+(err?"low":"good")}const global=$("cloudStatus");if(global){global.innerHTML="<b>"+(err?"Atenção:":"Banco de dados:")+"</b> "+esc(t);global.style.borderColor=err?"#e7b6b0":"#c9dfd1";global.style.background=err?"#fff2f0":"#f1f8f3";global.style.color=err?"#9c3930":"#2f6846"}}
+ async function start(){try{const rows=await rest("estoril_app_state?select=data,updated_at&organization_id=eq."+ORG+"&limit=1");if(rows?.length){state=rows[0].data||{};if(state.main){localStorage.setItem("estoril-demo-v1",JSON.stringify(state.main));if(window.estorilReplaceMain)window.estorilReplaceMain(state.main)}if(state.finished){localStorage.setItem("estoril-products-v3",JSON.stringify(state.finished));if(window.estorilLoadFinishedState)window.estorilLoadFinishedState(state.finished)}setStatus("Dados carregados do banco de dados")}else{state={main:window.estorilGetMainState?window.estorilGetMainState():JSON.parse(localStorage.getItem("estoril-demo-v1")||"{}"),finished:window.estorilGetFinishedState?window.estorilGetFinishedState():JSON.parse(localStorage.getItem("estoril-products-v3")||"{}"),meta:{prototype_seed:false}};await sync(state);setStatus("Dados iniciais sincronizados · revisar exemplos")}}catch(e){setStatus(e.message,true);console.error("Estoril cloud sync",e)}renderPriceHistory()}
  window.estorilCloudStart=start;
  async function ask(question){const r=await fetch(URL+"/functions/v1/estoril-assistant",{method:"POST",headers:headers(),body:JSON.stringify({question,conversation_id:conversationId})});const j=await r.json();if(!r.ok)throw new Error(j.error||"A IA não conseguiu responder.");conversationId=j.conversation_id;return j.answer}
  document.querySelectorAll("[data-ai-context]").forEach(btn=>btn.addEventListener("click",async()=>{const kind=btn.dataset.aiContext,question=$(kind==="price"?"aiPriceQuestion":"aiPurchaseQuestion"),output=$(kind==="price"?"aiPriceAnswer":"aiPurchaseAnswer"),fallback=kind==="price"?"Analise as cotações e o histórico de preços cadastrados. Compare custo por unidade-base, frete e condições disponíveis.":"Analise o estoque atual, mínimos, pedidos em aberto e histórico de preços. Recomende prioridades de compra e justifique.";const q=question.value.trim()||fallback;output.style.display="block";output.textContent="Analisando os dados da empresa...";btn.disabled=true;btn.textContent="Analisando...";try{output.textContent=await ask(q)}catch(e){output.textContent="Não foi possível concluir: "+e.message}finally{btn.disabled=false;btn.textContent=kind==="price"?"Analisar com IA":"Planejar com IA"}}));
