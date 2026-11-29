@@ -459,4 +459,10 @@ $('vmAddLoss').onclick=()=>{const q=Math.floor(Number($('vmLossQty').value)||0);
 $('vmAddSale').onclick=()=>{const q=Math.floor(Number($('vmSoldQty').value)||0);if(q<1){alert('Informe a quantidade vendida.');return}const v=get();if(q>v.qty){alert('Estoque insuficiente para esta saída.');return}const p=Number($('vmSoldPrice').value)||Number(v.unitPrice)||0;v.qty-=q;v.sold+=q;record('Venda',q,q*p,'Venda a '+money(p)+'/un');$('vmSoldQty').value=''};
 render();
 })();
+</script><style id="original-package-artwork">
+.pack-front.original-package{background-image:url('/public/embalagens-estoril.svg')!important;background-size:400% 200%!important;background-repeat:no-repeat!important;background-position:var(--sprite-x) var(--sprite-y)!important;background-color:#fff!important;overflow:hidden}
+.pack-front.original-package .pack-art{display:none!important}
+</style>
+<script id="use-original-package-artwork">
+document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.classList.add('original-package');face.style.setProperty('--sprite-x',(i%4)*33.333333+'%');face.style.setProperty('--sprite-y',i<4?'0%':'100%');face.innerHTML='';});
 </script></body></html>
