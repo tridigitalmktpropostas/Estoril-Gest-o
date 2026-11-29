@@ -138,11 +138,96 @@ aside:after{content:"";position:absolute;inset:auto -75px -80px auto;width:230px
 .vm-history .table{min-width:560px}
 @media(max-width:850px){.vm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-grid{grid-template-columns:1fr}.vm-selected{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.variant-manager{padding:15px}.vm-heading{flex-direction:column}.vm-fields{grid-template-columns:1fr}.vm-metric b{font-size:16px}}
+</style>
+<style id="estoril-liquid-glass">
+:root{--cocoa:#5a351e;--cocoa-light:#a36b36;--honey:#d4a44f;--glass:rgba(255,255,255,.56);--glass-line:rgba(255,255,255,.72)}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(218,177,104,.22),transparent 30%),radial-gradient(ellipse at 92% 25%,rgba(39,100,151,.13),transparent 32%),linear-gradient(135deg,#f8f5ee,#e9edf0 55%,#f4eee4);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.23;background-image:radial-gradient(rgba(117,86,48,.16) .6px,transparent .6px);background-size:7px 7px;mask-image:linear-gradient(90deg,black,transparent 38%,transparent 65%,black)}
+.app{position:relative;z-index:1}
+aside{background:linear-gradient(155deg,rgba(11,43,73,.96),rgba(18,58,91,.92) 55%,rgba(69,49,38,.96));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-right:1px solid rgba(255,255,255,.16)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:8px 8px 23px}
+.brand-logo{display:block;width:100%;max-width:185px;height:108px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 14px rgba(0,0,0,.18));}
+.brand-caption{font-size:9px;letter-spacing:3px;font-weight:800;color:#f1d29a;padding-left:4px}
+.card,.month-card,.goal-card,.team-card,.vm-panel,.variant-manager,.estoril-showcase{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.42));backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);border:1px solid var(--glass-line);box-shadow:0 14px 40px rgba(31,54,75,.075),inset 0 1px 0 rgba(255,255,255,.8)}
+.card:hover,.month-card:hover,.goal-card:hover,.team-card:hover{box-shadow:0 22px 50px rgba(31,54,75,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.demo-note{background:linear-gradient(110deg,rgba(255,250,238,.83),rgba(255,255,255,.58));backdrop-filter:blur(18px);border-color:rgba(205,164,94,.48)}
+.btn{backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+.btn.gold{background:linear-gradient(125deg,#e4c17f,#c18d43 58%,#a76c35);box-shadow:0 8px 24px rgba(169,112,48,.23),inset 0 1px rgba(255,255,255,.45)}
+.btn:hover{filter:saturate(1.2) brightness(1.04);transform:translateY(-3px) scale(1.015)}
+.nav button{transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.nav button:hover{background:rgba(255,255,255,.13);transform:translateX(5px)}
+.page.active{animation:liquidPage .72s cubic-bezier(.2,.8,.2,1) both}
+@keyframes liquidPage{from{opacity:0;filter:blur(9px);transform:translateY(18px) scale(.992)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+.reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;filter:blur(5px)}
+.reveal.is-visible{filter:blur(0)}
+#cocoaField{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.cocoa-bean{position:absolute;width:17px;height:27px;border-radius:54% 46% 50% 50%;background:radial-gradient(ellipse at 32% 25%,#b57a45 0 7%,#80502c 28%,#492a1b 72%,#29170f);box-shadow:inset 2px 1px 3px #d5a36d66,inset -3px -3px 5px #1d100c88,0 5px 12px #38200d30;opacity:0;transform:translate3d(0,0,0) rotate(var(--rot,25deg)) scale(.7);transition:opacity .5s ease}
+.cocoa-bean:after{content:"";position:absolute;left:48%;top:12%;height:76%;width:2px;border-radius:50%;background:linear-gradient(transparent,#d8a36b99 35%,#24130caa 65%,transparent);transform:rotate(8deg)}
+.cocoa-bean.float{opacity:.78;animation:beanDrift 8s ease-in-out infinite alternate}
+@keyframes beanDrift{0%{translate:0 0;rotate:-9deg}50%{translate:9px -18px;rotate:10deg}100%{translate:-8px 9px;rotate:-4deg}}
+.cocoa-bean.pulse{opacity:.95;transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .65s}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,rgba(43,91,127,.78),transparent 38%),linear-gradient(145deg,#081e34,#153d5d 55%,#3c2b20);transition:opacity 1s ease,visibility 1s ease}
+.intro-screen.hide{opacity:0;visibility:hidden}
+.intro-glass{width:min(440px,88vw);padding:42px 36px 35px;text-align:center;border:1px solid rgba(255,255,255,.28);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.06));backdrop-filter:blur(26px) saturate(160%);box-shadow:0 30px 90px #06152666,inset 0 1px 0 #ffffff55;animation:introRise 1.1s cubic-bezier(.16,1,.3,1) both}
+.intro-logo{width:min(245px,68vw);height:220px;object-fit:contain;filter:drop-shadow(0 10px 25px #06152666);animation:logoReveal 1.4s cubic-bezier(.16,1,.3,1) both}
+.intro-rule{height:1px;width:68%;margin:20px auto;background:linear-gradient(90deg,transparent,#e0b96f,transparent)}
+.intro-label{font:10px system-ui;letter-spacing:4px;color:#f5d9a4;text-transform:uppercase}
+.intro-sub{font:13px Georgia,serif;color:#fff9ed;margin-top:9px;opacity:.85}
+.intro-progress{width:100px;height:2px;background:#ffffff35;margin:24px auto 0;overflow:hidden;border-radius:3px}
+.intro-progress:after{content:"";display:block;height:100%;width:40%;background:#e2b86e;animation:progressRun 1.5s ease-in-out infinite}
+@keyframes introRise{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes logoReveal{from{opacity:0;transform:scale(.86);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:drop-shadow(0 10px 25px #06152666)}}
+@keyframes progressRun{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
+@media(max-width:700px){.brand-logo{max-width:125px;height:75px}.intro-glass{padding:32px 22px}.intro-logo{height:180px}}
+@media(prefers-reduced-motion:reduce){.intro-screen,.intro-glass,.intro-logo,.page.active,.cocoa-bean{animation:none!important;transition:none!important}.intro-screen{display:none!important}}
 </style></head>
 <body>
+<div class="intro-screen" id="estorilIntro" aria-label="Abertura Chocolates Estoril">
+ <div class="intro-glass"><img class="intro-logo" src="data:image/png;base64,LOGO_DATA_PLACEHOLDER" alt="Chocolates Estoril"><div class="intro-rule"></div><div class="intro-label">Gestão inteligente</div><div class="intro-sub">Cacau fino · Sul da Bahia</div><div class="intro-progress"></div></div>
+</div>
+<div id="cocoaField" aria-hidden="true"></div>
+<script id="estoril-atmosphere">
+(()=>{
+ const intro=document.getElementById('estorilIntro');
+ window.setTimeout(()=>intro&&intro.classList.add('hide'),2350);
+ const field=document.getElementById('cocoaField');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!field||reduced)return;
+ const beans=[];
+ for(let i=0;i<9;i++){
+  const b=document.createElement('i');b.className='cocoa-bean';
+  b.style.left=(6+Math.random()*88)+'%';b.style.top=(9+Math.random()*80)+'%';
+  b.style.setProperty('--rot',(Math.random()*70-35)+'deg');
+  b.style.animationDelay=(-Math.random()*9)+'s';
+  b.style.transform='scale('+(0.58+Math.random()*.55)+') rotate('+(Math.random()*70-35)+'deg)';
+  field.appendChild(b);beans.push(b);
+ }
+ let last=0;
+ document.addEventListener('pointermove',e=>{
+  const now=Date.now();if(now-last<90)return;last=now;
+  const b=beans[Math.floor(Math.random()*beans.length)];
+  b.style.left=Math.max(1,Math.min(96,e.clientX/window.innerWidth*100+(Math.random()*12-6)))+'%';
+  b.style.top=Math.max(2,Math.min(95,e.clientY/window.innerHeight*100+(Math.random()*12-6)))+'%';
+  b.classList.remove('float');b.classList.add('pulse');
+  b.style.transform='translate3d('+(Math.random()*30-15)+'px,'+(Math.random()*-35-10)+'px,0) rotate('+(Math.random()*120-60)+'deg) scale('+(0.7+Math.random()*.65)+')';
+  setTimeout(()=>{b.classList.remove('pulse');b.classList.add('float')},60);
+ });
+ document.addEventListener('click',e=>{
+  const target=e.target.closest('button,.card,.pack-card,.nav button');if(!target)return;
+  const rect=target.getBoundingClientRect();
+  const b=beans[Math.floor(Math.random()*beans.length)];
+  b.style.left=Math.max(1,Math.min(96,(rect.left+rect.width/2)/innerWidth*100))+'%';
+  b.style.top=Math.max(2,Math.min(95,(rect.top+rect.height/2)/innerHeight*100))+'%';
+  b.classList.remove('float');b.classList.add('pulse');
+  b.style.transform='translateY(-30px) rotate(35deg) scale(1.25)';
+  setTimeout(()=>{b.classList.remove('pulse');b.classList.add('float')},80);
+ });
+ setTimeout(()=>beans.forEach((b,i)=>setTimeout(()=>b.classList.add('float'),i*170)),700);
+})();
+</script>
 <div class="app">
 <aside>
-  <div class="brand"><div class="brand-mark">∞</div><div><strong>CHOCOLATES ESTORIL</strong><small>GESTÃO INTELIGENTE</small></div></div>
+  <div class="brand"><img class="brand-logo" src="data:image/png;base64,LOGO_DATA_PLACEHOLDER" alt="Chocolates Estoril — Cacau Fino Sul da Bahia"><span class="brand-caption">GESTÃO INTELIGENTE</span></div>
   <div><div class="nav-label">OPERAÇÃO</div><nav class="nav" id="nav">
     <button class="active" data-page="dashboard"><span>◫</span>Visão geral</button>
     <button data-page="stock"><span>▦</span>Estoque</button>
