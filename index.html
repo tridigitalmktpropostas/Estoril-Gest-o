@@ -10,7 +10,135 @@
 @media(max-width:1000px){.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kanban{grid-template-columns:repeat(5,220px)}}@media(max-width:560px){.month-grid{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(5,210px)}}
 @media(max-width:1050px){.app{grid-template-columns:1fr}aside{height:auto;min-height:0;position:relative;padding:12px 14px;gap:12px}.brand{padding:4px}.brand-mark{width:36px;height:36px}.brand strong{font-size:16px}.nav-label,.aside-foot{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:22px 16px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:25px}.actions{width:100%}.actions .btn{flex:1}.stats{gap:9px}.stat-value{font-size:21px}.two,.three{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.card{padding:15px}}
 </style>
-</head>
+
+<style id="estoril-modern-refresh">
+:root{--navy:#102f50;--blue:#244e78;--gold:#b88a45;--cream:#f8f4eb;--ink:#23384b;--muted:#748394;--line:#e8e1d5;--shadow:0 16px 42px rgba(20,45,69,.08)}
+body{background:radial-gradient(ellipse at 88% 0%,rgba(184,138,69,.10),transparent 32%),linear-gradient(135deg,#f8f6f1 0%,#f1f4f6 100%);color:var(--ink)}
+.app{grid-template-columns:270px minmax(0,1fr)}
+aside{background:linear-gradient(165deg,#102f50 0%,#173f65 58%,#0d2946 100%);padding:28px 18px;box-shadow:8px 0 35px rgba(16,47,80,.10);overflow:hidden}
+aside:after{content:"";position:absolute;inset:auto -75px -80px auto;width:230px;height:230px;border:1px solid rgba(224,190,129,.14);border-radius:50%;box-shadow:0 0 0 18px rgba(224,190,129,.035),0 0 0 38px rgba(224,190,129,.025);pointer-events:none}
+.brand{padding:8px 7px 20px;border-bottom:1px solid rgba(255,255,255,.13);gap:13px}
+.brand-mark{width:48px;height:48px;border:1px solid rgba(220,184,119,.8);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025));font-size:29px;color:#e3c58f;box-shadow:inset 0 1px rgba(255,255,255,.16)}
+.brand strong{font-size:17px;letter-spacing:1.1px;line-height:1.25}
+.brand small{font-size:9px;letter-spacing:2.5px;color:#e4c38d}
+.nav-label{color:#c3d2df;opacity:.72;letter-spacing:2px}
+.nav{gap:6px}
+.nav button{padding:12px 13px;border:1px solid transparent;border-radius:11px;color:#e0e8ef;transition:background .25s,transform .25s,border-color .25s}
+.nav button span{color:#e4c38d;font-size:17px}
+.nav button:hover{background:rgba(255,255,255,.10);transform:translateX(3px)}
+.nav button.active{background:linear-gradient(90deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border-color:rgba(226,194,139,.24);box-shadow:inset 3px 0 #d2aa68}
+.aside-foot{border-color:rgba(255,255,255,.16);color:#c3d2df}
+.main{padding:34px clamp(20px,3.4vw,52px);max-width:1700px}
+.topbar{margin-bottom:27px;align-items:center}
+.eyebrow{letter-spacing:2.2px;color:#a77c3e}
+.topbar h1,.section-head h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.6px}
+.topbar h1{font-size:clamp(29px,3vw,38px);margin:7px 0 8px}
+.topbar p{font-size:13px}
+.btn{border-radius:11px;padding:12px 17px;box-shadow:0 5px 14px rgba(16,47,80,.12);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(16,47,80,.16)}
+.btn.gold{background:linear-gradient(135deg,#d1ad70,#b78a48);color:#172f46}
+.btn.light{background:#fff;color:#244e78;border:1px solid #e7e0d5}
+.demo-note{background:linear-gradient(110deg,#fffaf0,#f7f1e5);border:1px solid #ead9b8;border-left:4px solid #bd9458;padding:13px 16px;border-radius:12px;box-shadow:0 5px 18px rgba(130,97,46,.05)}
+.card,.month-card,.goal-card,.team-card{border:1px solid rgba(226,220,209,.9);border-radius:17px;box-shadow:0 9px 28px rgba(28,54,78,.055);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover,.month-card:hover,.goal-card:hover,.team-card:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(28,54,78,.10);border-color:#d8c39f}
+.stat-icon{background:linear-gradient(145deg,#f4eee2,#e8eef3);color:#9a733e;border:1px solid #eee4d3}
+.stat-value{font-family:Georgia,serif;font-size:30px;color:#173d60}
+.card-head h3,.section-head h2{color:#173d60}
+.pill{background:#edf1f4;color:#365775;border:1px solid #e1e8ed}
+.pill.good{background:#edf5ef;color:#3f7856}.pill.warn{background:#fbf3e3;color:#98702e}.pill.low{background:#fbede7;color:#a85e3e}
+.table th{color:#8a7657;letter-spacing:1px}
+.table td{border-bottom-color:#f0ece5}
+.table tbody tr{transition:background .2s}
+.table tbody tr:hover{background:#fbf8f2}
+.field input,.field select,.field textarea{border-radius:11px;border-color:#e5e1d8;padding:11px 12px}
+.field input:focus,.field select:focus{border-color:#b99359;box-shadow:0 0 0 4px rgba(185,147,89,.13)}
+.modal{border:1px solid #e9dfce;border-radius:20px;box-shadow:0 30px 90px rgba(11,35,57,.28)}
+.modal-bg{backdrop-filter:blur(7px);background:rgba(9,31,52,.56)}
+.kanban-col{background:rgba(231,236,239,.78);border:1px solid #e1e6e8;border-radius:15px}
+.task-card{border-radius:12px;box-shadow:0 5px 15px rgba(20,45,69,.055);transition:transform .2s,box-shadow .2s}
+.task-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,45,69,.10)}
+.month-card h3{font-size:19px}
+.avatar{background:linear-gradient(145deg,#e7eef2,#f6eddf);color:#244e78;border:1px solid #e4dfd4}
+.page.active{animation:pageEnter .45s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(15px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.app{grid-template-columns:1fr}aside{padding:15px 16px}.brand{padding:2px 5px 12px}.nav button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+
+<style id="estoril-3d-packaging">
+.estoril-showcase{margin:0 0 22px;border:1px solid #e6ddce;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#fffdf8 0%,#f4eee2 55%,#e8e3d9 100%);box-shadow:0 18px 44px rgba(20,45,69,.09);position:relative}
+.showcase-heading{padding:25px 28px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.showcase-kicker{font-size:9px;letter-spacing:2.2px;color:#a47c43;font-weight:850}
+.showcase-heading h3{font:26px Georgia,serif;color:#173d60;margin:7px 0}
+.showcase-heading p{font-size:12px;line-height:1.6;color:#758293;margin:0;max-width:620px}
+.collection-count{font:30px Georgia,serif;color:#b48a4d;text-align:right}.collection-count small{display:block;font:8px system-ui;letter-spacing:1.6px}
+.showcase-stage{margin:0 18px 18px;padding:26px 22px 18px;position:relative;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f4f0e8 58%,#e7e1d6 100%);perspective:1200px;overflow:hidden}
+.pack-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 18px;max-width:940px;margin:auto}
+.pack-card{min-width:0;text-align:center;position:relative}
+.pack-scene{height:245px;display:flex;align-items:center;justify-content:center;perspective:900px;filter:drop-shadow(10px 17px 10px rgba(31,40,48,.16))}
+.pack-box{height:218px;width:116px;position:relative;transform-style:preserve-3d;transform:rotateY(-17deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pack-card:hover .pack-box{transform:translateY(-9px) rotateY(-29deg) rotateX(3deg) scale(1.06)}
+.pack-front{position:absolute;inset:0;background-image:url("data:image/jpeg;base64,B64DATA");background-size:400% 200%;background-position:var(--pack-x) var(--pack-y);background-repeat:no-repeat;border:1px solid rgba(138,104,54,.45);border-radius:2px;transform:translateZ(7px);backface-visibility:hidden}
+.pack-side{position:absolute;top:2px;bottom:0;right:-13px;width:14px;background:linear-gradient(90deg,#d4c3a2,#8c7048 65%,#59452e);transform:rotateY(90deg) translateZ(7px);transform-origin:left center;border:1px solid rgba(75,55,30,.3)}
+.pack-top{position:absolute;top:-13px;left:2px;right:-11px;height:14px;background:linear-gradient(135deg,#f7eedb,#b9a078);transform:rotateX(90deg) translateZ(7px);transform-origin:bottom center}
+.pack-caption{display:grid;gap:4px;margin-top:2px}.pack-caption span{font-size:8px;letter-spacing:1.5px;color:#a47c43;font-weight:800}.pack-caption b{font:14px Georgia,serif;color:#173d60}
+.showcase-shelf{position:absolute;left:4%;right:4%;bottom:61px;height:13px;background:linear-gradient(#fff,#c9b99f 45%,#a58e6d);box-shadow:0 8px 16px rgba(69,55,34,.18);transform:perspective(400px) rotateX(5deg);border-radius:3px}
+.showcase-foot{display:flex;justify-content:space-between;gap:10px;margin:29px 4px 0;padding-top:13px;border-top:1px solid rgba(154,125,81,.23);font-size:8px;letter-spacing:1.8px;color:#947346;font-weight:800}
+.showcase-tip{display:flex;gap:10px;align-items:center;padding:0 28px 22px;color:#748293;font-size:11px}.showcase-tip span{color:#b48a4d;font-size:17px}
+@media(max-width:760px){.showcase-heading{padding:20px 18px}.showcase-heading h3{font-size:22px}.showcase-stage{margin:0 10px 12px;padding:20px 12px 14px}.pack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.pack-scene{height:225px}.pack-box{height:200px;width:106px}.showcase-shelf{bottom:55px}.showcase-tip{padding:0 18px 18px;line-height:1.5}.showcase-foot{font-size:7px}}
+</style>
+<style id="estoril-product-control">
+/* Package artwork cards */
+.pack-front{background:linear-gradient(145deg,#fffaf0,#e6d4b1)!important;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pack-front .pack-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 5px;color:#a67e43;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(174,132,67,.12) 15px 17px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(174,132,67,.10) 15px 17px)}
+.pack-front .pack-art:before{content:"✿   ❀   ✿";position:absolute;top:10px;left:0;right:0;font-size:14px;letter-spacing:3px;color:inherit;opacity:.85}
+.pack-front .pack-art:after{content:"✿   ❀   ✿";position:absolute;bottom:8px;left:0;right:0;font-size:14px;letter-spacing:3px;color:inherit;opacity:.85}
+.pack-art .art-symbol{font-size:23px;line-height:1;margin-bottom:6px}
+.pack-art .art-small{font:7px Georgia,serif;letter-spacing:1px}
+.pack-art .art-name{font: bold 14px Georgia,serif;letter-spacing:.2px;margin:2px 0}
+.pack-art .art-sub{font:6px Georgia,serif;letter-spacing:.7px}
+.pack-card:nth-child(2) .pack-front{background:linear-gradient(145deg,#102846,#06172b)!important}
+.pack-card:nth-child(2) .pack-art{color:#d4ad65;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(212,173,101,.16) 15px 17px),repeating-linear-gradient(-45deg,transparent 0 14px,rgba(212,173,101,.12) 15px 17px)}
+.pack-card:nth-child(4) .pack-art{color:#80502d}
+.pack-card:nth-child(5) .pack-art{color:#315d91}
+.pack-card:nth-child(6) .pack-art{color:#a13b55}
+.pack-card:nth-child(7) .pack-art{color:#bd8b24}
+.pack-card:nth-child(8) .pack-art{color:#d2a319}
+.pack-card{cursor:pointer;border-radius:13px;padding:6px;transition:background .2s,outline .2s}
+.pack-card.selected{background:rgba(187,145,78,.12);outline:1px solid rgba(187,145,78,.55)}
+.pack-card:focus-visible{outline:2px solid #b88a45}
+.variant-manager{margin:20px 0 24px;padding:24px;border:1px solid #e5dccb;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f5f0e6);box-shadow:0 12px 32px rgba(20,45,69,.06)}
+.vm-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:17px}
+.vm-kicker{font-size:9px;font-weight:850;letter-spacing:2px;color:#a77c3e}
+.vm-heading h3{font:23px Georgia,serif;color:#173d60;margin:6px 0}
+.vm-heading p,.vm-panel p{font-size:11px;line-height:1.6;color:#748394;margin:0}
+.vm-tag{font-size:8px;letter-spacing:1.5px;font-weight:850;color:#98733f;border:1px solid #e4d4b7;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.vm-empty{padding:24px;text-align:center;background:#f7f4ed;border:1px dashed #d8c6a6;border-radius:13px;color:#8c795b;font-size:12px}
+.vm-selected{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 17px;border-radius:13px;background:#173d60;color:white;margin-bottom:14px}
+.vm-selected h4{font:21px Georgia,serif;margin:4px 0;color:#fff}.vm-selected p{font-size:10px;color:#d6e1eb;margin:0}
+.vm-sizes{display:flex;flex-wrap:wrap;gap:7px}
+.vm-sizes button{border:1px solid #ffffff55;border-radius:9px;background:#ffffff12;color:white;padding:9px 12px;font-size:11px;font-weight:750}
+.vm-sizes button.active{background:#d0aa6c;color:#17324c;border-color:#d0aa6c}
+.vm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.vm-metric{padding:13px;border-radius:12px;background:white;border:1px solid #e9e2d6}
+.vm-metric span{display:block;font-size:9px;color:#7a8793;margin-bottom:7px}.vm-metric b{font:19px Georgia,serif;color:#173d60}
+.vm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vm-panel{padding:17px;background:#fff;border:1px solid #e9e2d6;border-radius:14px}
+.vm-panel h4{font:17px Georgia,serif;color:#173d60;margin:0 0 6px}
+.vm-panel p{margin-bottom:13px}
+.vm-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:13px}
+.vm-fields label{font-size:10px;font-weight:750;color:#617286;display:grid;gap:5px}
+.vm-fields input,.vm-fields select{min-width:0;width:100%;border:1px solid #e2e0d8;border-radius:9px;padding:9px;background:#fff;color:#24384a;font:12px system-ui}
+.vm-fields input:focus,.vm-fields select:focus{outline:2px solid #d7bc8b;border-color:#b88a45}
+.vm-calculated{font-size:11px;line-height:1.8;color:#5c6f7f;padding-top:10px}.vm-calculated b{color:#173d60}
+.vm-loss{border-color:#eed9ce;background:#fffaf7}.vm-loss h4{color:#8c513b}.vm-loss-total{margin-top:10px;font-size:12px;font-weight:800;color:#9b5039}
+.vm-history{margin-top:13px}.vm-history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.vm-history-head h4{margin:0}
+.vm-history .table{min-width:560px}
+@media(max-width:850px){.vm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-grid{grid-template-columns:1fr}.vm-selected{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.variant-manager{padding:15px}.vm-heading{flex-direction:column}.vm-fields{grid-template-columns:1fr}.vm-metric b{font-size:16px}}
+</style></head>
 <body>
 <div class="app">
 <aside>
@@ -82,7 +210,35 @@
 </section>
 <section class="page" id="page-products">
  <div class="section-head"><div><h2>Produtos acabados</h2><p>Controle de lotes, quantidades e validade.</p></div><button class="btn gold" id="addFinished">＋ Registrar lote</button></div>
+ 
+ <div class="estoril-showcase">
+  <div class="showcase-heading"><div><span class="showcase-kicker">COLEÇÃO ESTORIL · VISUALIZAÇÃO 3D</span><h3>Uma experiência para cada sabor.</h3><p>Explore as oito variações de embalagem da coleção. Passe o cursor ou toque em uma peça para ver o acabamento em perspectiva.</p></div><span class="collection-count">08 <small>VARIAÇÕES</small></span></div>
+  <div class="showcase-stage">
+   <div class="showcase-shelf"></div>
+   <div class="pack-grid">
+    <article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:0%;--pack-y:0%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Cacau & tradição</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:33.3333%;--pack-y:0%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Edição azul-marinho</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:66.6666%;--pack-y:0%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Clássico dourado</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:99.9999%;--pack-y:0%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Cacau intenso</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:0%;--pack-y:100%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Azul colonial</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:33.3333%;--pack-y:100%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Edição rubi</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:66.6666%;--pack-y:100%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Dourado clássico</b></div></article><article class="pack-card"><div class="pack-scene"><div class="pack-box"><div class="pack-front" style="--pack-x:99.9999%;--pack-y:100%"></div><div class="pack-side"></div><div class="pack-top"></div></div></div><div class="pack-caption"><span>ESTORIL · 60g</span><b>Amarelo solar</b></div></article>
+   </div>
+   <div class="showcase-foot"><span>∞ CHOCOLATES ESTORIL</span><span>CACAU FINO · SUL DA BAHIA</span></div>
+  </div>
+  <div class="showcase-tip"><span>✦</span> Cada embalagem preserva o símbolo do infinito e a linguagem ornamental inspirada nos azulejos portugueses.</div>
+ </div>
  <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Produto</th><th>Lote</th><th>Produção</th><th>Validade</th><th>Disponível</th><th>Status</th></tr></thead><tbody id="finishedRows"></tbody></table></div></div>
+
+<div id="variantManager" class="variant-manager">
+ <div class="vm-heading"><div><span class="vm-kicker">CONTROLE DE PRODUTOS · PRODUÇÃO · MARGEM</span><h3>Estoque por embalagem e gramatura</h3><p>Selecione uma embalagem acima para abrir suas versões, controlar a produção, registrar perdas e acompanhar os valores.</p></div><span class="vm-tag">GESTÃO DE LOTES</span></div>
+ <div class="vm-empty" id="vmEmpty">← Selecione uma das embalagens da coleção para começar.</div>
+ <div id="vmContent" hidden>
+  <div class="vm-selected"><div><span class="vm-kicker">EMBALAGEM SELECIONADA</span><h4 id="vmProductName"></h4><p id="vmVariantHint">Escolha uma gramatura para gerenciar o estoque.</p></div><div class="vm-sizes" id="vmSizes"></div></div>
+  <div class="vm-metrics" id="vmMetrics"></div>
+  <div class="vm-grid">
+   <div class="vm-panel"><h4>＋ Registrar produção</h4><p>Adicione unidades produzidas ao estoque desta versão.</p><div class="vm-fields"><label>Quantidade produzida<input id="vmProduceQty" type="number" min="1" step="1" placeholder="Ex.: 120"></label><label>Custo total do lote (R$)<input id="vmBatchCost" type="number" min="0" step=".01" placeholder="Opcional: custo total"></label><label>Preço de venda por unidade (R$)<input id="vmSalePrice" type="number" min="0" step=".01" placeholder="Ex.: 18,90"></label></div><button class="btn gold" id="vmAddProduction">Registrar produção</button></div>
+   <div class="vm-panel"><h4>⚙ Base de custo e comercialização</h4><p>Informe o custo do chocolate por 100 g ou por kg. O sistema calcula o custo estimado de cada embalagem.</p><div class="vm-fields"><label>Custo da base (R$)<input id="vmBaseCost" type="number" min="0" step=".01" placeholder="Ex.: 32,00"></label><label>Base de cálculo<select id="vmBaseGrams"><option value="100">100 gramas</option><option value="1000">1 quilograma (1.000 g)</option></select></label><label>Preço de venda unitário (R$)<input id="vmUnitPrice" type="number" min="0" step=".01" placeholder="Ex.: 19,90"></label></div><button class="btn light" id="vmSaveCosts">Salvar custos e preço</button><div class="vm-calculated" id="vmCalculated"></div></div>
+   <div class="vm-panel vm-loss"><h4>⚠ Registrar perdas</h4><p>Registre unidades perdidas. O prejuízo é calculado com o custo unitário desta gramatura.</p><div class="vm-fields"><label>Quantidade perdida<input id="vmLossQty" type="number" min="1" step="1" placeholder="Ex.: 4"></label><label>Motivo<select id="vmLossReason"><option>Quebra / avaria</option><option>Falha de produção</option><option>Vencimento</option><option>Contaminação</option><option>Erro de embalagem</option><option>Outro</option></select></label><label>Observação<input id="vmLossNote" type="text" placeholder="Detalhe (opcional)"></label></div><button class="btn danger" id="vmAddLoss">Registrar perda</button><div class="vm-loss-total" id="vmLossTotal"></div></div>
+   <div class="vm-panel"><h4>⇧ Registrar venda / saída</h4><p>Baixe unidades vendidas e acompanhe a receita estimada.</p><div class="vm-fields"><label>Quantidade vendida<input id="vmSoldQty" type="number" min="1" step="1" placeholder="Ex.: 10"></label><label>Preço unitário praticado (R$)<input id="vmSoldPrice" type="number" min="0" step=".01" placeholder="Usa o preço cadastrado se vazio"></label></div><button class="btn light" id="vmAddSale">Registrar venda</button></div>
+  </div>
+  <div class="vm-panel vm-history"><div class="vm-history-head"><h4>Histórico de produção e perdas</h4><span class="vm-tag">POR GRAMATURA</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Movimento</th><th>Quantidade</th><th>Valor de custo / receita</th><th>Detalhes</th></tr></thead><tbody id="vmHistory"></tbody></table></div></div>
+ </div>
+</div>
 </section>
 <section class="page" id="page-kanban">
  <div class="section-head"><div><h2>Projetos e tarefas</h2><p>Quadro compartilhado: todos acompanham o andamento e os responsáveis.</p></div><button class="btn gold" onclick="addDemoTask()">＋ Nova tarefa</button></div>
@@ -247,4 +403,66 @@ $('exportCsv').onclick=()=>{const rows=[['Item','Categoria','Quantidade','Unidad
 $('annualYear').onchange=renderAnnual;
 renderAll();
 </script>
-</body></html>
+
+<script id="estoril-motion">
+(function(){
+  const observe = () => {
+    const nodes = document.querySelectorAll('.card,.month-card,.goal-card,.team-card,.kanban-col,.demo-note');
+    nodes.forEach((el,i)=>{if(!el.classList.contains('reveal')){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';}});
+    if(!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('is-visible'));return;}
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}}),{threshold:.08});
+    nodes.forEach(n=>io.observe(n));
+  };
+  observe();
+  const nav=document.getElementById('nav');
+  if(nav){nav.addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>{document.querySelectorAll('.page.active .card,.page.active .month-card,.page.active .goal-card,.page.active .team-card,.page.active .kanban-col').forEach((el,i)=>{el.classList.remove('is-visible');el.classList.add('reveal');el.style.transitionDelay=(Math.min(i%5,4)*55)+'ms';requestAnimationFrame(()=>el.classList.add('is-visible'));});},35);}});}
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');});
+})();
+</script>
+<style>.btn.tap{animation:tapPop .32s ease}@keyframes tapPop{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}</style>
+
+<script id="estoril-product-variants">
+(()=>{
+const KEY='estoril-products-v3';
+const names=['Cacau & tradição','Edição azul-marinho','Clássico dourado','Cacau intenso','Azul colonial','Edição rubi','Dourado clássico','Amarelo solar'];
+const grams=[20,60,80,100,200,500,1000];
+const $=id=>document.getElementById(id);
+let db={variants:{},history:[]},selected=0,gram=60;
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const get=()=>{const k=selected+'-'+gram;if(!db.variants[k])db.variants[k]={qty:0,produced:0,sold:0,lost:0,baseCost:0,baseGrams:1000,unitPrice:0};return db.variants[k]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const cost=()=>{const v=get();return v.baseGrams?Number(v.baseCost||0)*gram/Number(v.baseGrams):0};
+const revenue=()=>get().qty*Number(get().unitPrice||0);
+function render(){
+ const v=get(),c=cost(),m=$('vmContent');$('vmEmpty').hidden=true;m.hidden=false;
+ $('vmProductName').textContent=names[selected];$('vmVariantHint').textContent='Selecione a gramatura que deseja controlar. Cada tamanho tem estoque, custos e perdas independentes.';
+ $('vmSizes').innerHTML=grams.map(g=>'<button type="button" data-gram="'+g+'" class="'+(g===gram?'active':'')+'">'+g+' g</button>').join('');
+ $('vmMetrics').innerHTML=[['Em estoque',v.qty+' un'],['Custo em estoque',money(v.qty*c)],['Valor potencial de venda',money(revenue())],['Prejuízo acumulado',money(v.lost*c)]].map(x=>'<div class="vm-metric"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
+ $('vmBaseCost').value=v.baseCost||'';$('vmBaseGrams').value=v.baseGrams||1000;$('vmUnitPrice').value=v.unitPrice||'';$('vmSalePrice').value=v.unitPrice||'';
+ $('vmCalculated').innerHTML='Custo estimado por embalagem: <b>'+money(c)+'</b><br>Margem bruta unitária estimada: <b>'+money(Number(v.unitPrice||0)-c)+'</b><br>Margem sobre preço: <b>'+(v.unitPrice?((v.unitPrice-c)/v.unitPrice*100).toFixed(1).replace('.',',')+'%':'—')+'</b>';
+ $('vmLossTotal').textContent='Perdas acumuladas: '+v.lost+' un · '+money(v.lost*c);
+ $('vmHistory').innerHTML=db.history.filter(h=>h.key===selected+'-'+gram).slice().reverse().map(h=>'<tr><td>'+new Date(h.date+'T12:00:00').toLocaleDateString('pt-BR')+'</td><td><span class="pill '+(h.type==='Perda'?'low':h.type==='Venda'?'warn':'good')+'">'+h.type+'</span></td><td>'+h.qty+' un</td><td>'+money(h.value)+'</td><td>'+(h.note||'—')+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Nenhum movimento registrado para esta gramatura.</td></tr>';
+ document.querySelectorAll('.pack-card').forEach((p,i)=>p.classList.toggle('selected',i===selected));
+}
+function record(type,qty,value,note){db.history.push({key:selected+'-'+gram,type,qty,value,note,date:new Date().toISOString().slice(0,10)});save();render()}
+document.querySelectorAll('.pack-card').forEach((card,i)=>{
+ card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Selecionar '+names[i]);
+ const face=card.querySelector('.pack-front');if(face)face.innerHTML='<div class="pack-art"><span class="art-symbol">∞</span><span class="art-small">CHOCOLATES</span><b class="art-name">ESTORIL</b><span class="art-sub">CACAU FINO<br>SUL DA BAHIA</span></div>';
+ const choose=()=>{selected=i;gram=60;render();$('variantManager').scrollIntoView({behavior:'smooth',block:'start'})};
+ card.addEventListener('click',choose);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
+});
+$('vmSizes').addEventListener('click',e=>{const b=e.target.closest('[data-gram]');if(b){gram=Number(b.dataset.gram);render()}});
+$('vmSaveCosts').onclick=()=>{const v=get();v.baseCost=Math.max(0,Number($('vmBaseCost').value)||0);v.baseGrams=Number($('vmBaseGrams').value);v.unitPrice=Math.max(0,Number($('vmUnitPrice').value)||0);save();render()};
+$('vmAddProduction').onclick=()=>{const q=Math.floor(Number($('vmProduceQty').value)||0);if(q<1){alert('Informe uma quantidade produzida válida.');return}const v=get(),total=Number($('vmBatchCost').value)||0;v.qty+=q;v.produced+=q;if(total>0){v.baseCost=total/q*Number(v.baseGrams||1000)/gram;$('vmBaseCost').value=v.baseCost}const p=Number($('vmSalePrice').value);if(p>0)v.unitPrice=p;record('Produção',q,total||q*cost(),'Lote produzido');$('vmProduceQty').value='';$('vmBatchCost').value=''};
+$('vmAddLoss').onclick=()=>{const q=Math.floor(Number($('vmLossQty').value)||0);if(q<1){alert('Informe a quantidade perdida.');return}const v=get();if(q>v.qty){alert('A quantidade perdida não pode ser maior que o estoque disponível.');return}v.qty-=q;v.lost+=q;record('Perda',q,q*cost(),$('vmLossReason').value+($('vmLossNote').value?' · '+$('vmLossNote').value:''));$('vmLossQty').value='';$('vmLossNote').value=''};
+$('vmAddSale').onclick=()=>{const q=Math.floor(Number($('vmSoldQty').value)||0);if(q<1){alert('Informe a quantidade vendida.');return}const v=get();if(q>v.qty){alert('Estoque insuficiente para esta saída.');return}const p=Number($('vmSoldPrice').value)||Number(v.unitPrice)||0;v.qty-=q;v.sold+=q;record('Venda',q,q*p,'Venda a '+money(p)+'/un');$('vmSoldQty').value=''};
+render();
+})();
+</script><style id="original-package-artwork">
+.pack-front.original-package{background-image:url('/public/embalagens-estoril.svg')!important;background-size:400% 200%!important;background-repeat:no-repeat!important;background-position:var(--sprite-x) var(--sprite-y)!important;background-color:#fff!important;overflow:hidden}
+.pack-front.original-package .pack-art{display:none!important}
+</style>
+<script id="use-original-package-artwork">
+document.querySelectorAll('.pack-card .pack-front').forEach((face,i)=>{face.classList.add('original-package');face.style.setProperty('--sprite-x',(i%4)*33.333333+'%');face.style.setProperty('--sprite-y',i<4?'0%':'100%');face.innerHTML='';});
+</script></body></html>
